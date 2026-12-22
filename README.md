@@ -1,45 +1,44 @@
 # CRISPR-Cas9 gRNA Designer
 
+Herramienta de línea de comandos en Python que busca ARN guía (gRNA) candidatos para CRISPR-Cas9 (SpCas9) en una secuencia del NCBI.
 
-## Descripción del Proyecto
-Este repositorio contiene una herramienta bioinformá
-desarrollada en Python para el diseño automatizado d
-de ARN guía (gRNA) orientadas al sistema de edición 
-CRISPR-Cas9 (variante SpCas9). 
+![Distribución de GC de los gRNA candidatos en TP53](output/NM_000546.6_distribucion_GC.png)
 
+*Candidatos en NM_000546.6 (TP53).*
 
-El algoritmo extrae secuencias genómicas directament
-base de datos de nucleótidos del NCBI (National Cent
-Biotechnology Information) y aplica expresiones regu
-localizar secuencias adyacentes al motivo PAM (`NGG`
-Posteriormente, evalúa la viabilidad termodinámica d
-candidato calculando su porcentaje de Guanina-Citosi
-filtrando y exportando únicamente aquellos con un ra
-de hibridación (40% - 60%).
+## Qué hace
 
+1. Descarga la secuencia desde el NCBI con Biopython, a partir de su *accession ID*.
+2. Localiza todos los protoespaciadores de 20 nt seguidos de un PAM `NGG`, incluidos los solapados.
+3. Conserva los que tienen entre 40 % y 60 % de GC.
+4. Exporta una tabla CSV y un gráfico de GC por posición.
 
-## Características Principales
-* **Extracción Automatizada:** Integración con la AP
-(Biopython) para descargas en formato FASTA.
-* **Escaneo de Alta Precisión:** Uso de algoritmos d
-con solapamiento (Lookahead Regex) para identificar 
-sitios de corte posibles.
-* **Filtro Termodinámico:** Cálculo estructural del 
-para asegurar la estabilidad de la guía molecular.
-* **Exportación de Datos:** Generación de reportes t
-formato CSV listos para análisis estadístico.
+## Instalación
 
+```bash
+git clone https://github.com/bvasquezp/crispr_grna_designer.git
+cd crispr_grna_designer
+pip install -r requirements.txt
+```
 
-## Estructura del Repositorio
-```text
-crispr_grna_designer/
-├── data/                    # Archivos FASTA descar
-el NCBI
-├── src/                     # Código fuente princip
-│   └── main.py              # Script de ejecución
-├── output/                  # Resultados exportados
-CSV)
-├── .gitignore               # Reglas de exclusión p
-control de versiones
-├── requirements.txt         # Dependencias del proy
-└── README.md                # Documentación técnica
+El NCBI pide un correo de contacto: edita `Entrez.email` en `src/main.py` antes de usarla.
+
+## Uso
+
+```bash
+python src/main.py --id NM_000546.6
+```
+
+Los resultados quedan en `output/`.
+
+## Limitaciones
+
+- Analiza solo la hebra entregada, no la complementaria.
+- No evalúa *off-targets* ni predice la eficiencia de corte.
+- El único filtro de calidad es el contenido de GC.
+
+Es un proyecto de aprendizaje; no sirve por sí solo para elegir guías experimentales.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
